@@ -1,8 +1,10 @@
 import React from 'react';
+import Breadcrumbs from '../components/BreadCrumbs';
 
 const ContactUs = () => {
   return (
     <div className="max-w-4xl mx-auto p-6">
+      <Breadcrumbs />
       <h2 className="text-3xl font-bold mb-4 text-center">Contact Us</h2>
       <p className="text-gray-300 mb-6 text-center">
         We'd love to hear from you! Fill out the form below or reach us directly.

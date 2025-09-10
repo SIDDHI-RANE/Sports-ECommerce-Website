@@ -26,6 +26,7 @@ const SaleForm = () => {
 
   return (
     <div className="max-w-xl mx-auto p-6 mt-10 bg-gray rounded-xl shadow-lg">
+      
       <h2 className="text-2xl font-bold text-center mb-6">Sale Entry Form</h2>
       <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4">
         <div>

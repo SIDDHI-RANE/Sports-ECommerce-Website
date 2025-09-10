@@ -2,13 +2,13 @@ import React from "react";
  import { useNavigate } from "react-router-dom";
  import { useParams } from "react-router-dom";
 import useApi from "../Hooks/use-api";
-
-import { useCart } from '../context/CartContext';
+// import { useCart } from '../context/CartContext';
+import Breadcrumbs from "../components/BreadCrumbs";
 
 const ProductDetail = () => {
   const { id } = useParams();
     const navigate = useNavigate(); 
-  const { addToCart } = useCart(); 
+  // const { addToCart } = useCart(); 
   const { data = {}, loading } = useApi(`/item/${id}`);
   const product = data || {};
   console.log(product,"iiiiiiiiiiiiiiiiiddddddddddddddddddd");
@@ -17,13 +17,14 @@ const ProductDetail = () => {
 
     const handleAddToCart = () => {
     
-     addToCart(product); //Add product to cart context
+    //  addToCart(product); //Add product to cart context
     navigate("/cart"); //  Navigate after adding
     
   };
 
   return (
     <div className="max-w-4xl mx-auto p-6">
+       <Breadcrumbs />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Image */}
          <img 

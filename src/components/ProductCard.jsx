@@ -1,8 +1,6 @@
 import React from 'react';
-// import CategoryCard from './CategoryCard';
 import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
-// import  useApi  from '../Hooks/use-api';
 const ProductCard = ({ product }) => {
   const { addToCart } = useCart();
   const navigate = useNavigate(); 
@@ -15,8 +13,6 @@ const ProductCard = ({ product }) => {
  const handleNavigateToDetail = () => {
     navigate(`/product/${product.id}`);
   };
-
-
   return (
     <div className="border rounded shadow hover:shadow-lg p-3">
 
@@ -41,7 +37,6 @@ const ProductCard = ({ product }) => {
       
       <p className="text-xs">Quantity: {product.quantity}</p>  
 
-
             {/*  Add to Cart Button */}
       <button
         onClick=
@@ -58,29 +53,17 @@ const ProductCard = ({ product }) => {
         //       : product.image_url,
         //   })
         // }
-
-
         // OR
         //  onClick={() => addToCart(product)}
         className="mt-3 w-full bg-amber-600 hover:bg-sky-950 text-white px-4 py-2 rounded"
       >
-        Add to Cart
+        Add To Cart
       </button>
-
-
-
-
-
-
 </div>
-
-
-    </div>
+  </div>
   );
 };
 
 export default ProductCard;
-
-
 
 {/* <img src={imageSrc} alt={product.service_name} className="w-full h-40 object-contain" /> */}

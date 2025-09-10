@@ -1,6 +1,7 @@
 // src/pages/TermsOfService.jsx
 import React from "react";
 import { motion } from "framer-motion";
+import Breadcrumbs from "../components/BreadCrumbs";
 
 const TermsOfService = () => {
   return (
@@ -10,6 +11,7 @@ const TermsOfService = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
+      <Breadcrumbs />
       <h1 className="text-3xl font-bold mb-4 text-indigo-700">Terms of Service</h1>
       <p className="mb-4 text-gray-300">
         Welcome to our website! These Terms of Service outline the rules and regulations for using our site.

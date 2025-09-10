@@ -1,6 +1,7 @@
 // src/pages/FAQ.jsx
 import React from "react";
 import { motion } from "framer-motion";
+import Breadcrumbs from "../components/BreadCrumbs";
 
 const FAQ = () => {
   const faqs = [
@@ -16,6 +17,7 @@ const FAQ = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
+      <Breadcrumbs />
       <h1 className="text-3xl font-bold mb-6 text-indigo-700">Frequently Asked Questions</h1>
       <div className="space-y-4">
         {faqs.map((faq, index) => (

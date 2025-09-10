@@ -2,11 +2,13 @@
 import React from 'react';
 import InquiryForm from '../components/InquiryForm';
 import SaleForm from '../components/SaleForm';
+import Breadcrumbs from '../components/BreadCrumbs';
 
 const EquipmentPage = () => {
 
   return(
 <div className="max-w-7xl mx-auto px-4 py-8">
+  <Breadcrumbs />
 
        {/* Hero Banner */}
        <div className="mb-8">

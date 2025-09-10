@@ -1,11 +1,10 @@
-import React, { createContext,  useReducer,useContext } from 'react';
-//  import useCart  from '../context/useCart';
+// src/context/CartContext.js
+// New final code
+import React, { createContext, useReducer, useContext } from "react";
 
 const CartContext = createContext();
 
-export const useCart = () =>  useContext(CartContext);
-// export default CartContext;
-
+export const useCart = () => useContext(CartContext);
 
 const initialState = {
   cartItems: [], // each item: { product, quantity }
@@ -13,13 +12,17 @@ const initialState = {
 
 const reducer = (state, action) => {
   switch (action.type) {
-    case 'ADD_TO_CART': {
-      const existing = state.cartItems.find(item => item.product.id === action.payload.id);
+    case "ADD_TO_CART": {
+      const product = action.payload;
+      const existing = state.cartItems.find(
+        (item) => item.product.id === product.id
+      );
+
       if (existing) {
         return {
           ...state,
-          cartItems: state.cartItems.map(item =>
-            item.product.id === action.payload.id
+          cartItems: state.cartItems.map((item) =>
+            item.product.id === product.id
               ? { ...item, quantity: item.quantity + 1 }
               : item
           ),
@@ -27,27 +30,29 @@ const reducer = (state, action) => {
       } else {
         return {
           ...state,
-          cartItems: [...state.cartItems, { product: action.payload, quantity: 1 }],
+          cartItems: [...state.cartItems, { product, quantity: 1 }],
         };
       }
     }
-    case 'REMOVE_FROM_CART': {
-      let updatedCart = state.cartItems.map(item =>
-        item.product.id === action.payload
-          ? { ...item, quantity: item.quantity - 1 }
-          : item
-      ).filter(item => item.quantity > 0);
+
+    case "REMOVE_FROM_CART": {
+      const updatedCart = state.cartItems
+        .map((item) =>
+          item.product.id === action.payload
+            ? { ...item, quantity: item.quantity - 1 }
+            : item
+        )
+        .filter((item) => item.quantity > 0);
+
       return {
         ...state,
         cartItems: updatedCart,
       };
     }
-    // return {
-    //   ...state,
-    //   cartItems: state.cartItems.filter(item => item.product.id !== action.payload),
-    // };
-    case 'CLEAR_CART':
+
+    case "CLEAR_CART":
       return initialState;
+
     default:
       return state;
   }
@@ -56,27 +61,25 @@ const reducer = (state, action) => {
 export const CartProvider = ({ children }) => {
   const [state, dispatch] = useReducer(reducer, initialState);
 
-// ✅ Add helper functions so ProductDetail can use them
+  // Helpers
   const addToCart = (product) => {
-    dispatch({ type: 'ADD_TO_CART', payload: product });
+    dispatch({ type: "ADD_TO_CART", payload: product });
   };
 
   const removeFromCart = (productId) => {
-    dispatch({ type: 'REMOVE_FROM_CART', payload: productId });
+    dispatch({ type: "REMOVE_FROM_CART", payload: productId });
   };
 
   const clearCart = () => {
-    dispatch({ type: 'CLEAR_CART' });
+    dispatch({ type: "CLEAR_CART" });
   };
 
-
-// ✅ Add helper functions so ProductDetail can use them
-
-
-  return <CartContext.Provider value={{ state, dispatch,addToCart, removeFromCart, clearCart }}>{children}</CartContext.Provider>;
+  return (
+    <CartContext.Provider
+      value={{ state, addToCart, removeFromCart, clearCart }}
+    >
+      {children}
+    </CartContext.Provider>
+  );
 };
 
-
-
-
-//new code

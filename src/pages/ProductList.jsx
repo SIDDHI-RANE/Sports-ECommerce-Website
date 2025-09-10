@@ -1,10 +1,10 @@
-
 // Final working Code...............
 import React, { useState, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import useApi from "../Hooks/use-api";
-
 import ProductCard from "../components/ProductCard";
+import Breadcrumbs from "../components/BreadCrumbs";
+import FloatingCart from "../components/FloatingCart";
 
 const ProductList = () => {
   const { data: productData = {}, loading } = useApi("/item/testing?keywords=&role=0&skip=1&limit=50");
@@ -16,11 +16,11 @@ const ProductList = () => {
   const { data: brandData = {} } = useApi("/brand?query=&limit=20&skip=1");
 
   const products = useMemo(() => productData.dataList || [], [productData.dataList]);
+
   const brand = Array.isArray(brandData.dataList) ? brandData.dataList : [];
   const category = Array.isArray(categoryData.dataList) ? categoryData.dataList : [];
   const [searchParams] = useSearchParams();
   const navbarSearch = searchParams.get("search")?.toLowerCase() || "";
-
 
   const [filters, setFilters] = useState({
     brand: "",
@@ -31,10 +31,18 @@ const ProductList = () => {
 
   const [appliedFilters, setAppliedFilters] = useState(filters);
 
-  const handleApplyFilters = () => {
-    setAppliedFilters(filters);
-  };
+ // Apply filters manually
+// const handleApplyFilters = () => {
+//   setAppliedFilters(filters);
+// };
 
+// Apply filters when pressing Enter
+const handleKeyDown = (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    setAppliedFilters(filters);
+  }
+};
   const handleResetFilters = () => {
   const defaultFilters = {
     brand: "",
@@ -92,11 +100,10 @@ const ProductList = () => {
     }
 
     return filtered;
-  }, [appliedFilters, products, navbarSearch]);
-
+  }, [appliedFilters, products, navbarSearch])
   return (
-    <div className="flex px-4 py-6 gap-6 max-w-7xl mx-auto">
-
+     <div className="flex px-4 py-6 gap-6 max-w-7xl mx-auto">
+       <Breadcrumbs />
       {/* Sidebar */}
       <aside className="w-64 bg-white border rounded-lg shadow p-4">
         <h2 className="text-lg font-semibold mb-4 text-amber-700">Filters</h2>
@@ -108,6 +115,7 @@ const ProductList = () => {
           className="w-full border rounded px-2 py-1 mb-3 text-amber-800"
           value={filters.brand}
           onChange={(e) => setFilters({ ...filters, brand: e.target.value })}
+          onKeyDown={handleKeyDown} 
         >
           <option value="">All Brands</option>
           {brand.map((b) => (
@@ -125,6 +133,7 @@ const ProductList = () => {
           className="w-full border rounded px-2 py-1 mb-3 text-amber-800"
           value={filters.category}
           onChange={(e) => setFilters({ ...filters, category: e.target.value })}
+           onKeyDown={handleKeyDown} 
         >
           <option value="">All Categories</option>
           {category.map((c) => (
@@ -143,17 +152,18 @@ const ProductList = () => {
           className="w-full border rounded px-2 py-1 mb-3 text-amber-800"
           value={filters.price}
           onChange={(e) => setFilters({ ...filters, price: e.target.value })}
+           onKeyDown={handleKeyDown} 
         />
         {/* </div> */}
 
       
         {/* Apply Button */}
-        <button 
+        {/* <button 
           onClick={handleApplyFilters}
           className="w-full bg-gray-700 text-amber-500 py-2 rounded hover:bg-sky-950 transition mb-3"
         >
           Apply Filters
-        </button>
+        </button> */}
         
         {/* Reset Filter Button */}
         <button 
@@ -162,10 +172,7 @@ const ProductList = () => {
         >
           Reset Filters
         </button>
-
-
       </aside>
-
       {/* Products List */}
       <section className="flex-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
         {loading ? (
@@ -181,11 +188,219 @@ const ProductList = () => {
 
         )}
       </section>
-    </div>
+<FloatingCart/>
+         </div>
   );
 };
-
 export default ProductList;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

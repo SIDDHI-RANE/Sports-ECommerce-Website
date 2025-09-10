@@ -4,7 +4,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import { FiShoppingCart, FiSearch } from 'react-icons/fi';
-import logo from '../assets/logo.png';
+// import logo from '../assets/logo.png';
  import  { useState} from "react";
 import { useCart } from '../context/CartContext';
 
@@ -29,10 +29,16 @@ const Navbar = () => {
   return (
     <header className="sticky top-0 left-0 w-full bg-white z-50 shadow-md">
       <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+        
 
         {/* Logo */}
-        <div className="flex items-center space-x-2 cursor-pointer" onClick={() => navigate('/')}>
+        {/* <div className="flex items-center space-x-2 cursor-pointer" onClick={() => navigate('/')}>
           <img src={logo} alt="Logo" className="h-20 w-20 object-contain" />
+        </div> */}
+        <div className='flex items-center space-x-2 cursor-pointer'>
+          <Link to="/">
+          <h1 className='text-3xl bold  text-amber-800'>SPORTHALON</h1>
+          </Link>
         </div>
 
         {/* Menu */}

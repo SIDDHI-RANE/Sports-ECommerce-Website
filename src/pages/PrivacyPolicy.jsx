@@ -1,6 +1,7 @@
 // src/pages/PrivacyPolicy.jsx
 import React from "react";
 import { motion } from "framer-motion";
+import Breadcrumbs from "../components/BreadCrumbs";
 
 const PrivacyPolicy = () => {
   return (
@@ -10,6 +11,7 @@ const PrivacyPolicy = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
+      <Breadcrumbs />
       <h1 className="text-3xl font-bold mb-4 text-indigo-700">Privacy Policy</h1>
       <p className="mb-4 text-gray-300">
         Your privacy is important to us. This policy explains how we collect, use, and protect your personal data.
